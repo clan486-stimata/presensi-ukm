@@ -5,6 +5,16 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Masuk · UKMCIHUY</title>
 	<style>
+		:root {
+			color-scheme: light;
+			--surface: #f5f7f8;
+			--ink: #0f172a;
+			--muted: #647895;
+			--soft: #8c9fbb;
+			--blue: #2563eb;
+			--blue-tint: #edf2ff;
+		}
+
 		* {
 			margin: 0;
 			padding: 0;
@@ -13,90 +23,94 @@
 
 		body {
 			font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-			background: #f4f5f7;
-			color: #1e1e2f;
+			background: var(--surface);
+			color: var(--ink);
 			min-height: 100vh;
 			display: flex;
 			justify-content: center;
-			padding: 48px 20px;
+			padding: 26px 18px 32px;
 		}
 
 		.page {
 			width: 100%;
-			max-width: 420px;
+			max-width: 264px;
 		}
 
 		.brand {
 			display: flex;
 			align-items: center;
-			gap: 16px;
-			margin-bottom: 40px;
+			gap: 9px;
+			margin-bottom: 26px;
 		}
 
 		.brand-logo {
-			width: 56px;
-			height: 56px;
-			border-radius: 14px;
-			background: #eef0fb;
+			width: 35px;
+			height: 35px;
+			border-radius: 11px;
+			background: var(--blue-tint);
 			flex-shrink: 0;
 		}
 
 		.brand-name {
-			font-size: 22px;
-			font-weight: 800;
-			letter-spacing: 0.2px;
+			font-size: 16px;
+			font-weight: 600;
+			line-height: 20px;
+			letter-spacing: -0.35px;
 		}
 
 		.brand-tagline {
-			font-size: 13px;
-			color: #6b7280;
-			margin-top: 2px;
+			font-size: 10px;
+			line-height: 13px;
+			color: var(--muted);
 		}
 
 		.hero-title {
-			font-size: 30px;
-			font-weight: 800;
-			letter-spacing: -0.3px;
-			margin-bottom: 12px;
+			font-size: 20px;
+			font-weight: 700;
+			line-height: 24px;
+			letter-spacing: -0.45px;
+			margin-bottom: 3px;
 		}
 
 		.hero-desc {
-			font-size: 15px;
-			line-height: 1.5;
-			color: #6b7280;
-			margin-bottom: 24px;
+			max-width: 225px;
+			font-size: 11.5px;
+			line-height: 18px;
+			color: var(--muted);
+			margin-bottom: 18px;
 		}
 
 		.card {
 			background: #ffffff;
-			border-radius: 20px;
-			padding: 28px 24px;
-			box-shadow: 0 12px 40px rgba(20, 30, 70, 0.06);
-			margin-bottom: 24px;
+			border-radius: 11px;
+			padding: 18px;
+			box-shadow: 0 1px 1px rgba(15, 23, 42, 0.05);
+			margin-bottom: 19px;
 		}
 
 		.field {
-			margin-bottom: 18px;
+			margin-bottom: 12px;
 		}
 
 		.label-row {
 			display: flex;
 			justify-content: space-between;
 			align-items: center;
-			margin-bottom: 8px;
+			gap: 6px;
+			margin-bottom: 4px;
 		}
 
 		label {
-			font-size: 11px;
+			font-size: 9.5px;
 			font-weight: 700;
-			letter-spacing: 0.6px;
-			color: #1e1e2f;
+			line-height: 13px;
+			letter-spacing: 0.55px;
 		}
 
 		.forgot {
-			font-size: 13px;
+			font-size: 10px;
 			font-weight: 600;
-			color: #3b5bff;
+			color: var(--blue);
 			text-decoration: none;
 		}
 
@@ -112,81 +126,114 @@
 
 		.input-wrap svg.leading {
 			position: absolute;
-			left: 16px;
-			color: #9aa1b2;
+			left: 11px;
+			width: 15px;
+			height: 15px;
+			color: var(--soft);
 			pointer-events: none;
 		}
 
 		.input-wrap input {
 			width: 100%;
-			height: 52px;
+			height: 39px;
 			border: none;
-			border-radius: 12px;
-			background: #f4f5f8;
-			padding: 0 16px 0 46px;
-			font-size: 15px;
-			color: #1e1e2f;
+			border-radius: 10px;
+			background: var(--surface);
+			padding: 0 11px 0 34px;
+			font: inherit;
+			font-size: 11.5px;
+			color: inherit;
 			outline: none;
 			transition: box-shadow 0.15s ease, background 0.15s ease;
 		}
 
 		.input-wrap input::placeholder {
-			color: #9aa1b2;
+			color: #98a2b3;
 		}
 
 		.input-wrap input:focus {
-			background: #eef1ff;
-			box-shadow: 0 0 0 2px rgba(59, 91, 255, 0.35);
+			background: var(--blue-tint);
+			box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.35);
 		}
 
-		.input-wrap input[type="password"] {
-			padding-right: 48px;
+		.input-wrap #password {
+			padding-right: 36px;
 		}
 
 		.toggle-pass {
 			position: absolute;
-			right: 14px;
+			right: 3px;
 			background: none;
 			border: none;
 			cursor: pointer;
-			color: #9aa1b2;
-			display: flex;
-			padding: 4px;
+			color: var(--soft);
+			display: grid;
+			place-items: center;
+			width: 36px;
+			height: 100%;
+		}
+
+		.toggle-pass svg {
+			width: 15px;
+			height: 15px;
+		}
+
+		#password::-ms-reveal {
+			display: none;
 		}
 
 		.toggle-pass:hover {
-			color: #6b7280;
+			color: var(--muted);
 		}
 
-		.btn-primary {
+		.btn-primary,
+		.btn-sso {
 			width: 100%;
-			height: 52px;
 			border: none;
-			border-radius: 12px;
-			background: #3b5bff;
-			color: #ffffff;
-			font-size: 15px;
-			font-weight: 700;
+			border-radius: 10px;
+			font: inherit;
+			font-size: 11.5px;
+			font-weight: 600;
 			cursor: pointer;
 			display: flex;
 			align-items: center;
 			justify-content: center;
-			gap: 10px;
-			margin-top: 8px;
+			gap: 5px;
+			padding: 5px 8px;
 			transition: background 0.15s ease;
 		}
 
+		.btn-primary {
+			min-height: 38px;
+			margin-top: 18px;
+			background: var(--blue);
+			color: #fff;
+		}
+
+		.btn-primary svg {
+			width: 13px;
+			height: 13px;
+			flex-shrink: 0;
+		}
+
 		.btn-primary:hover {
-			background: #2f4be0;
+			background: #1d4ed8;
+		}
+
+		a:focus-visible,
+		button:focus-visible {
+			outline: 2px solid var(--blue);
+			outline-offset: 2px;
 		}
 
 		.divider {
 			display: flex;
 			align-items: center;
-			gap: 14px;
-			margin: 22px 0;
-			color: #9aa1b2;
-			font-size: 13px;
+			gap: 9px;
+			margin: 14px 0 15px;
+			color: var(--soft);
+			font-size: 10px;
+			line-height: 14px;
 			white-space: nowrap;
 		}
 
@@ -195,24 +242,20 @@
 			content: "";
 			flex: 1;
 			height: 1px;
-			background: #e6e8ee;
+			background: #e8eefc;
 		}
 
 		.btn-sso {
-			width: 100%;
-			height: 52px;
-			border: none;
-			border-radius: 12px;
-			background: #eef1ff;
-			color: #1e1e2f;
-			font-size: 15px;
-			font-weight: 700;
-			cursor: pointer;
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			gap: 10px;
-			transition: background 0.15s ease;
+			min-height: 34px;
+			background: var(--blue-tint);
+			color: var(--ink);
+		}
+
+		.btn-sso svg {
+			width: 16px;
+			height: 16px;
+			color: var(--blue);
+			flex-shrink: 0;
 		}
 
 		.btn-sso:hover {
@@ -221,14 +264,15 @@
 
 		.signup {
 			text-align: center;
-			font-size: 15px;
-			color: #6b7280;
-			margin-bottom: 48px;
+			font-size: 11.5px;
+			line-height: 16px;
+			color: var(--muted);
+			margin-bottom: 31px;
 		}
 
 		.signup a {
-			color: #3b5bff;
-			font-weight: 700;
+			color: var(--blue);
+			font-weight: 600;
 			text-decoration: none;
 		}
 
@@ -238,17 +282,9 @@
 
 		.footer {
 			text-align: center;
-			font-size: 13px;
-			color: #9aa1b2;
-		}
-
-		@media (max-width: 480px) {
-			body {
-				padding: 32px 16px;
-			}
-			.hero-title {
-				font-size: 26px;
-			}
+			font-size: 9.5px;
+			line-height: 14px;
+			color: var(--soft);
 		}
 	</style>
 </head>
